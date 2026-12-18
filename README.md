@@ -39,3 +39,14 @@ Las actividades se presentan en archivos PowerPoint independientes, con un guion
 - Laberinto 5×5: ruta encontrada, 17 llamadas y profundidad máxima 9
 
 El tiempo impreso en consola corresponde a una sola ejecución y depende del equipo.
+
+## Publicar en GitHub
+
+Nombre sugerido: `conversion-iterativo-recursivo` bajo la cuenta `Zommber`.
+
+Después de crear un repositorio vacío en GitHub, ejecutar en esta carpeta:
+
+```sh
+git remote add origin https://github.com/Zommber/conversion-iterativo-recursivo.git
+git push -u origin main
+```
