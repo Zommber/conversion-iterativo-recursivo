@@ -1,52 +1,42 @@
-# Recursividad: conversión iterativo a recursivo (C#)
+# Conversión iterativo a recursivo
 
-Autor: Giovani Moreno
+Proyecto de Windows Forms en C# para la Unidad 2. Autor indicado en el proyecto académico, Giovani Moreno.
 
-Proyecto de consola .NET 8 para la Unidad 2. Incluye factorial, Fibonacci con memoización, Hanoi, suma recursiva, búsqueda lineal y DFS con backtracking para laberinto.
+## Abrir en Visual Studio
 
-## Ejecutar
+Abre `Recursividad.sln` o `RecursividadCSharp.csproj` en Visual Studio con la carga de trabajo de desarrollo de escritorio de .NET y el SDK de .NET 8. Selecciona el proyecto y pulsa F5. El formulario se llama `Form1` y su diseño está en `Form1.Designer.cs`.
 
-```sh
+También puedes ejecutarlo desde una terminal en Windows, dentro de esta carpeta.
+
+```powershell
 dotnet run --project RecursividadCSharp.csproj
 ```
 
-La salida muestra ejemplos de los cinco ejercicios y, para el laberinto, ruta, llamadas, profundidad máxima y tiempo de una ejecución. El tiempo es orientativo; comparar llamadas/profundidad o repetir ejecuciones para una medición más estable.
+## Usar la ventana
 
-## Casos base y complejidad
+Selecciona un ejercicio en el menú izquierdo. Escribe la entrada y pulsa Ejecutar. Para suma y búsqueda, separa los números con comas. La búsqueda también solicita el valor objetivo. Los resultados recursivos se comparan con sus versiones iterativas.
 
-| Ejercicio | Caso base | Complejidad |
+En Laberinto puedes elegir un mapa y pulsar Ejecutar para ver la ruta, las llamadas y la profundidad. Medir profundidades compara mapas de 5×5, 9×9 y 15×15 mediante 25 ejecuciones por mapa. El tiempo depende del equipo.
+
+## Archivos
+
+- `Program.cs` inicia Windows Forms.
+- `Form1.cs` contiene las acciones de la ventana.
+- `Form1.Designer.cs` define los controles del formulario.
+- `Algoritmos.cs` contiene las soluciones recursivas y el laberinto con backtracking.
+- `MetodosIterativos.cs` contiene las soluciones iterativas para comparar.
+
+## Casos base
+
+| Ejercicio | Caso base | Complejidad recursiva |
 | --- | --- | --- |
 | Factorial | n = 0 devuelve 1 | O(n) tiempo y pila |
-| Fibonacci memoizado | n = 0 o n = 1 | O(n) tiempo y pila |
-| Hanoi | n = 0 no mueve discos | O(2^n) tiempo |
-| Suma de arreglo | índice = longitud devuelve 0 | O(n) |
-| Búsqueda lineal | coincidencia o índice = longitud | O(n) |
-| Laberinto DFS | meta, límite/pared/visitada, o callejón | O(R*C) |
+| Fibonacci | n = 0 o n = 1 | O(n) tiempo con memoria de resultados |
+| Hanoi | cero discos | O(2^n) tiempo |
+| Suma | índice igual a longitud | O(n) |
+| Búsqueda | coincidencia o fin del arreglo | O(n) |
+| Laberinto | meta, pared, límite o celda visitada | O(filas × columnas) |
 
-En laberintos muy grandes la pila recursiva puede alcanzar límites del runtime; una búsqueda iterativa con pila/cola explícita evita depender de esa profundidad.
+## Materiales de exposición
 
-## Exposición
-
-Las actividades se presentan en archivos PowerPoint independientes, con un guion DOCX por cada presentación. El proyecto fue compilado y ejecutado con .NET 8.
-
-## Resultado de ejecución observado
-
-- Factorial(4): 24
-- Fibonacci(5): 5
-- Suma([2,4,1]): 7
-- Buscar([8,3,5], 5): índice 2
-- Hanoi(2): 3 movimientos
-- Laberinto 5×5: ruta encontrada, 17 llamadas y profundidad máxima 9
-
-El tiempo impreso en consola corresponde a una sola ejecución y depende del equipo.
-
-## Publicar en GitHub
-
-Nombre sugerido: `conversion-iterativo-recursivo` bajo la cuenta `Zommber`.
-
-Después de crear un repositorio vacío en GitHub, ejecutar en esta carpeta:
-
-```sh
-git remote add origin https://github.com/Zommber/conversion-iterativo-recursivo.git
-git push -u origin main
-```
+Cada tarea tiene una presentación PowerPoint y un guion DOCX independiente. Los archivos llevan el número de la tarea en su nombre.
