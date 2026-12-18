@@ -2,7 +2,7 @@ using System.Diagnostics;
 
 namespace RecursividadCSharp;
 
-internal static class Program
+public static class Program
 {
     private static readonly char[][] Laberinto =
     [
@@ -13,14 +13,14 @@ internal static class Program
         "...#G".ToCharArray()
     ];
 
-    private static void Main()
+    public static void Main(string[] args)
     {
         Console.OutputEncoding = System.Text.Encoding.UTF8;
         Console.WriteLine("UNIDAD 2 - RECURSIVIDAD EN C#\n");
         Console.WriteLine($"Factorial(4) = {Factorial(4)}");
         Console.WriteLine($"Fibonacci(5) = {FibonacciMemo(5)}");
-        Console.WriteLine($"Suma([2,4,1]) = {Suma([2, 4, 1])}");
-        Console.WriteLine($"Buscar([8,3,5], 5) = índice {Buscar([8, 3, 5], 5)}");
+        Console.WriteLine($"Suma([2,4,1]) = {Suma(new[] { 2, 4, 1 })}");
+        Console.WriteLine($"Buscar([8,3,5], 5) = índice {Buscar(new[] { 8, 3, 5 }, 5)}");
         var movimientos = Hanoi(2, 'A', 'B', 'C');
         Console.WriteLine($"Hanoi(2): {string.Join(", ", movimientos)} ({movimientos.Count} movimientos)");
 
@@ -118,7 +118,7 @@ internal static class Program
         }
 
         var encontrado = Explorar(inicio.Value.Fila, inicio.Value.Columna, 1);
-        return new ResultadoLaberinto(encontrado, encontrado ? camino : [], llamadas, profundidadMaxima);
+        return new ResultadoLaberinto(encontrado, encontrado ? camino : new List<(int, int)>(), llamadas, profundidadMaxima);
 
         (int Fila, int Columna)? BuscarMarca(char marca)
         {
@@ -137,3 +137,4 @@ internal static class Program
         foreach (var fila in salida) Console.WriteLine(new string(fila));
     }
 }
+
